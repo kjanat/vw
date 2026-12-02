@@ -3,10 +3,63 @@
 	"extends": [
 		"config:recommended"
 	],
+	"timezone": "Europe/Amsterdam",
+	"schedule": ["* 0-6 * * 1"],
+	"updateNotScheduled": false,
+	"minimumReleaseAge": "1 day",
+	"internalChecksFilter": "strict",
+	"prConcurrentLimit": 4,
+	"prHourlyLimit": 2,
+	"automergeStrategy": "squash",
+	"platformAutomerge": false,
 	"packageRules": [
 		{
 			"groupName": "tldts",
 			"matchPackageNames": ["/^tldts($|-)/"]
+		},
+		{
+			"description": "Batch routine dependency updates; keep runtime changes reviewable",
+			"matchUpdateTypes": ["minor", "patch", "pin", "digest", "pinDigest"],
+			"groupName": "runtime dependencies",
+			"groupSlug": "runtime-dependencies",
+			"automerge": false
+		},
+		{
+			"description": "Merge the weekly development dependency batch after all checks pass",
+			"matchManagers": ["npm"],
+			"matchDepTypes": ["devDependencies"],
+			"matchUpdateTypes": ["minor", "patch", "pin", "digest", "pinDigest"],
+			"groupName": "development dependencies",
+			"groupSlug": "development-dependencies",
+			"automerge": true
+		},
+		{
+			"description": "Keep toolchains, mise tools and workflow actions in one weekly batch",
+			"matchManagers": ["mise", "rust-toolchain", "github-actions"],
+			"matchUpdateTypes": ["minor", "patch", "pin", "digest", "pinDigest"],
+			"groupName": "tooling and CI",
+			"groupSlug": "tooling-and-ci"
+		},
+		{
+			"description": "Approve major upgrades from the dashboard before opening a PR",
+			"matchUpdateTypes": ["major"],
+			"dependencyDashboardApproval": true,
+			"automerge": false
+		},
+		{
+			"description": "zxcvbn also needs its verified archive, checksum and WASI patch updated manually",
+			"matchDatasources": ["crate"],
+			"matchPackageNames": ["zxcvbn"],
+			"groupName": "zxcvbn",
+			"groupSlug": "zxcvbn",
+			"dependencyDashboardApproval": true,
+			"automerge": false
+		},
+		{
+			"description": "Keep shared Beepboop actions on the floating v1 channel",
+			"matchManagers": ["github-actions"],
+			"matchPackageNames": ["kjanat/beepboop{,/**}"],
+			"enabled": false
 		}
 	]
 }
