@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { brotliCompressSync, constants } from 'node:zlib';
 import type { Rolldown } from 'tsdown';
 
-type TableValue = number | string | Uint8Array | Uint16Array | Uint32Array;
+type TableValue = number | string | string[] | Uint8Array | Uint16Array | Uint32Array;
 
 export function encodeTable(exports: Record<string, TableValue>) {
 	const bytes: number[] = [];
@@ -19,16 +19,22 @@ export function encodeTable(exports: Record<string, TableValue>) {
 		}
 		bytes.push(value);
 	};
+	const encodeText = (value: string) => {
+		const text = Buffer.from(value, 'utf8');
+		integer(text.length);
+		for (const byte of text) bytes.push(byte);
+		return 'table.text()';
+	};
 	for (const [name, value] of Object.entries(exports)) {
 		assert(/^[A-Za-z_$][\w$]*$/.test(name), `Unsupported table export: ${name}`);
 		if (typeof value === 'number') {
 			integer(value);
 			declarations.push(`${name}:table.integer(),`);
 		} else if (typeof value === 'string') {
-			const text = Buffer.from(value, 'utf8');
-			integer(text.length);
-			for (const byte of text) bytes.push(byte);
-			declarations.push(`${name}:table.text(),`);
+			declarations.push(`${name}:${encodeText(value)},`);
+		} else if (Array.isArray(value)) {
+			assert(value.every(part => typeof part === 'string'), 'Expected a string array');
+			declarations.push(`${name}:[${value.map(encodeText).join(',')}],`);
 		} else {
 			assert(value instanceof Uint8Array || value instanceof Uint16Array || value instanceof Uint32Array);
 			integer(value.length);

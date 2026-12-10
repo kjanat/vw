@@ -53,7 +53,7 @@
 	"devDependencies": {
 		"@babel/eslint-parser": "catalog:",
 		"@babel/preset-typescript": "catalog:",
-		"@bytecodealliance/jco": "1.42.0",
+		"@bytecodealliance/jco": "1.43.0",
 		"@eslint/js": "catalog:",
 		"@types/bun": "catalog:",
 		"@types/lunr": "catalog:",
@@ -75,10 +75,10 @@
 		"access": "public"
 	},
 	"inlinedDependencies": {
-		"entities": "8.1.0",
+		"entities": "9.0.0",
 		"kdbxweb": "2.1.1",
-		"parse5": "8.0.1",
-		"tldts": "7.4.19",
-		"tldts-core": "7.4.19"
+		"parse5": "8.1.1",
+		"tldts": "7.6.6",
+		"tldts-core": "7.6.6"
 	}
 }
