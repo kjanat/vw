@@ -74,7 +74,7 @@ jobs:
           - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
             with: { ref: "${{ inputs.ref || github.sha }}", persist-credentials: false }
           - uses: kjanat/runner@97ed0af3ba6d6ac79cd2cb0782b6d762f15b8361 # v0
-          - uses: kjanat/envctl@7b9381f7baa018e51298113f7386b1177cb0a0e1 # v0
+          - uses: kjanat/envctl@2ac8501ee569a52ad5b769dfcf36aa6de7a87779 # v0
       - uses: kjanat/mise-action@v6
       - name: Install independent reference CLI
         run: run bunx npm@12 install --prefix "${RUNNER_TEMP}/reference-cli" --no-audit --no-fund --ignore-scripts --min-release-age-exclude '@bitwarden/cli'
@@ -104,7 +104,7 @@ jobs:
       - parallel:
           - uses: kjanat/mise-action@v6
           - uses: kjanat/runner@97ed0af3ba6d6ac79cd2cb0782b6d762f15b8361 # v0
-          - uses: kjanat/envctl@7b9381f7baa018e51298113f7386b1177cb0a0e1 # v0
+          - uses: kjanat/envctl@2ac8501ee569a52ad5b769dfcf36aa6de7a87779 # v0
       - run: runner install --no-tools --frozen
       - name: Exercise both KDFs without a reference CLI
         if: matrix.suite == 'protocol'
