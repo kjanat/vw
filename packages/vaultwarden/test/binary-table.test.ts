@@ -35,6 +35,8 @@ test('every upstream suffix and HTML entity table value survives packing exactly
 					? table.integer()
 					: typeof value === 'string'
 					? table.text()
+					: Array.isArray(value)
+					? value.map(() => table.text())
 					: value instanceof Uint8Array
 					? table.array(Uint8Array)
 					: value instanceof Uint16Array
