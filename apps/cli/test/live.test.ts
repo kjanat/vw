@@ -629,9 +629,11 @@ for (
 				await checked(['delete', 'org-collection', collection.id, '--organizationid', organization.id]);
 				const members = JSON.parse(await checked(['list', 'org-members', '--organizationid', organization.id]));
 				expect(members.some((m: { email: string }) => m.email === email)).toBe(true);
-				// bw 2026.11.0 cannot deserialize a 1.37.4 organization policy without a revision date.
+				// bw 2026.11.0 and 2026.11.1 cannot deserialize a 1.37.4 organization policy without a revision date.
 				// Exercise the reference comparisons before creating the policy, then verify the upstream error.
-				const deferPolicy = serverVersion === '1.37.4' && process.env.VW_TEST_BW_VERSION === '2026.11.0'
+				const referenceVersion = process.env.VW_TEST_BW_VERSION;
+				const deferPolicy = serverVersion === '1.37.4'
+					&& (referenceVersion === '2026.11.0' || referenceVersion === '2026.11.1')
 					&& process.env.VW_TEST_POLICY_REDACTION_ONLY !== '1';
 				async function checkItemTypePolicy(memberSession: string, memberCliDir: string) {
 					const policyMarker = Buffer.from(`restricted-policy-attachment-${randomUUID()}`);
