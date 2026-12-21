@@ -57,7 +57,7 @@
 		"micro509": "0.19.2",
 		"parse5": "8.1.1",
 		"tldts": "7.6.6",
-		"tsdown": "^0.23.3",
+		"tsdown": "^0.23.11",
 		"typescript": "7.0.2"
 	},
 	"patchedDependencies": {
